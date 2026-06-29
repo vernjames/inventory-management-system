@@ -1,0 +1,67 @@
+{% extends 'dashboard/base.html' %}
+
+
+{% block content %}
+
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-bold">Suppliers</h1>
+             {% if perms.suppliers.add_supplier %}
+                <button class="btn"><a href="{% url 'supplier_create' %}">Add Supplier</a></button>
+            {% endif %}        
+        </div>
+
+     <div class="overflow-x-auto">
+        <table class="table table-xs">
+            <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for supplier in suppliers %}
+
+                <tr>
+                    <th>{{ forloop.counter }}</th>
+                    <td>{{ supplier.sup_fname }} {{supplier.sup_initial }} {{ supplier.sup_lname }}</td>
+                    <td>{{ supplier.sup_company }} </td>
+                    <td>{{ supplier.sup_address }} </td>
+                    <td>{{ supplier.sup_phone }}</td>
+                    <td>
+                        <div class="flex gap-2">
+                              {% if perms.suppliers.change_supplier %}
+                                    <a href="{% url 'supplier_update' supplier.id %}" class="btn btn-sm btn-success">Edit</a>
+                                {% endif %}
+
+                                {% if perms.suppliers.delete_supplier %}
+                                    <button class="btn btn-sm" onclick="modal_{{ supplier.id }}.showModal()">Delete</button>
+                                    <dialog id="modal_{{ supplier.id }}" class="modal modal-bottom sm:modal-middle">
+                                        <div class="modal-box">
+                                            <h3 class="text-lg font-bold">Confirm Delete</h3>
+                                            <p class="py-4">Are you sure you want to delete?</p>
+                                            <div class="modal-action">
+                                                <form method="dialog">
+                                                    <button class="btn">Close</button>
+                                                </form>
+                                                <form method="POST" action="{% url 'supplier_delete' supplier.id %}">
+                                                    {% csrf_token %}
+                                                    <button class="btn" type="submit">Delete Supplier</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </dialog>
+                                {% endif %}
+                            </div>
+                       
+                    </td>
+                </tr>    
+            {% endfor %}
+             </tbody>
+        </table>
+    </div>
+
+{% endblock content %}

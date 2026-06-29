@@ -1,0 +1,11 @@
+
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        <h3>Delete?</h3>
+        <button type="submit">Submit</button>
+    </form>
+
+
+{% endblock content %}

@@ -1,0 +1,12 @@
+
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ o_form.as_p }}
+        {{ formset.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+
+{% endblock content %}

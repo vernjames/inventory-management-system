@@ -1,0 +1,10 @@
+{% block content %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        <h1>Are you sure you want to delete?</h1>
+        <button class="btn btn-outline-danger" type="submit">Delete Post</button>
+    </form>
+
+
+{% endblock content %}

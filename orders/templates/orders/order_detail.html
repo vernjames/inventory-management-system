@@ -1,0 +1,13 @@
+{% block content %}
+    
+    <p>Customer Name: {{ order.cus_id.cus_fname }} {{ order.cus_id.cus_lname }}</p>
+
+    {% for item in items %}
+
+        <p> Product Name: {{  item.prod_id.prod_name   }} </p>
+        <p> Items Quantity: {{  item.items_qty }} </p>
+        <p> Items Price:   {{  item.items_price }} </p>
+    
+    {% endfor %}
+
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends 'dashboard/base.html' %}
+
+{% block back_button %}
+         <a href="{% url 'supplier_list' %}" class="btn">Back</a>
+{% endblock back_button %}
+
+{% block content %}
+
+        {% if perms.suppliers.add_supplier %}
+                <form method="POST" class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 mx-auto">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <fieldset class="fieldset">
+                            <legend class="fieldset-legend">{{ field.label }}</legend>
+                            {{ field }}
+                            {{ field.errors }}
+                        </fieldset>
+                        {% if field.name == 'sup_initial' %}
+                            <p class="label">Optional</p>
+                        {% endif %}
+                    {% endfor %}
+                    <button  class="btn btn-neutral mt-2" type="submit">Submit</button>
+                </form>
+        {% endif %}        
+ 
+   
+{% endblock content %}
